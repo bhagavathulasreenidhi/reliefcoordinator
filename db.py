@@ -1,12 +1,28 @@
 """Database connection and helper functions (MySQL)."""
 import mysql.connector
 
+# ---- Local settings (your laptop). Type your MySQL password below. ----
 DB_CONFIG = {
     "host": "localhost",
+    "port": 3306,
     "user": "root",
-    "password": "sreenidhi@2410",   # change this
+    "password": "your_password_here",   # change this
 }
 DB_NAME = "relief_db"
+
+# ---- Online settings: used automatically on Streamlit Cloud if Secrets exist ----
+try:
+    import streamlit as st
+    if "mysql" in st.secrets:
+        DB_CONFIG = {
+            "host": st.secrets["mysql"]["host"],
+            "port": int(st.secrets["mysql"].get("port", 3306)),
+            "user": st.secrets["mysql"]["user"],
+            "password": st.secrets["mysql"]["password"],
+        }
+        DB_NAME = st.secrets["mysql"].get("database", "relief_db")
+except Exception:
+    pass   # no secrets file: keep the local settings above
 
 
 def get_connection(use_db=True):
